@@ -1,30 +1,30 @@
 - id: post
   entrada: POST /
-  prioridad: 1
+  prioridad: 3
   casos_de_uso: []
   tablas: []
   sps: []
 - id: put-id
   entrada: "PUT /{id}"
-  prioridad: 1
+  prioridad: 3
   casos_de_uso: []
   tablas: []
   sps: []
 - id: get-id
   entrada: "GET /{id}"
-  prioridad: 1
+  prioridad: 3
   casos_de_uso: []
   tablas: []
   sps: []
 - id: get
   entrada: GET /
-  prioridad: 1
+  prioridad: 3
   casos_de_uso: []
   tablas: []
   sps: []
 - id: delete-id
   entrada: "DELETE /{id}"
-  prioridad: 1
+  prioridad: 3
   casos_de_uso: []
   tablas: []
   sps: []
@@ -32,119 +32,119 @@
   entrada: POST /clientes
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [CLIENTES]
   sps: []
 - id: put-clientes-id
   entrada: "PUT /clientes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [CLIENTES]
   sps: []
 - id: get-clientes-id
   entrada: "GET /clientes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [CLIENTES]
   sps: []
 - id: get-clientes
   entrada: GET /clientes
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [CLIENTES]
   sps: []
 - id: delete-clientes-id
   entrada: "DELETE /clientes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [CLIENTES]
   sps: []
 - id: post-ordenes
   entrada: POST /ordenes
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [ORDENES]
   sps: []
 - id: put-ordenes-id
   entrada: "PUT /ordenes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [ORDENES]
   sps: []
 - id: get-ordenes-id
   entrada: "GET /ordenes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [ORDENES]
   sps: []
 - id: get-ordenes
   entrada: GET /ordenes
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [ORDENES]
   sps: []
 - id: delete-ordenes-id
   entrada: "DELETE /ordenes/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [ORDENES]
   sps: []
 - id: post-productos
   entrada: POST /productos
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [PRODUCTOS]
   sps: []
 - id: put-productos-id
   entrada: "PUT /productos/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [PRODUCTOS]
   sps: []
 - id: get-productos-id
   entrada: "GET /productos/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [PRODUCTOS]
   sps: []
 - id: get-productos
   entrada: GET /productos
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [PRODUCTOS]
   sps: []
 - id: delete-productos-id
   entrada: "DELETE /productos/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [PRODUCTOS]
   sps: []
 - id: post-detalleorden
   entrada: POST /detalleorden
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [DETALLE_ORDEN]
   sps: []
 - id: put-detalleorden-id
   entrada: "PUT /detalleorden/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [DETALLE_ORDEN]
   sps: []
 - id: get-detalleorden-id
   entrada: "GET /detalleorden/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [DETALLE_ORDEN]
   sps: []
 - id: get-detalleorden
   entrada: GET /detalleorden
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [DETALLE_ORDEN]
   sps: []
 - id: delete-detalleorden-id
   entrada: "DELETE /detalleorden/{id}"
   prioridad: 1
   casos_de_uso: []
-  tablas: []
+  tablas: [DETALLE_ORDEN]
   sps: []

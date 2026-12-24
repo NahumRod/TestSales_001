@@ -1,0 +1,8 @@
+- paso: extraer-capa-datos
+  firma: "Relación a un elemento inexistente: <proyecto>:<proyecto>.<proyecto>.cliente.infrastructure.entity.Cliente#setClienteId(Long)"
+  problema: En fase 1 faltan setters de entidades y las rutas de interfaces duplican
+    las operaciones públicas sin indicar tabla
+  correccion: "Añadir los cuatro métodos al índice desde las firmas Java, asignar\
+    \ prioridad 3 a los contratos sin prefijo y enlazar las rutas públicas con sus\
+    \ tablas JPA"
+  fecha: 2026-12-24T19:18:35Z
