@@ -1,0 +1,25 @@
+build: maven
+wrapper: true
+modulos: []
+publica: com.tano:sales
+java: 17
+framework: spring-boot
+spring_boot: 3.4.4
+spring: null
+namespace: jakarta
+empaquetado: jar
+servidor: []
+junit: "5"
+testng: false
+log4j1: false
+jackson: null
+persistencia:
+- jpa
+tiene_persistencia: true
+batch: []
+jobs: false
+expone_rest: true
+arquetipo: A
+compila: null
+riesgos: []
+desconocidos: []
