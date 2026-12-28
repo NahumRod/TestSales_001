@@ -9,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 public class OrdenTest {
 
-  @Autowired private com.tano.sales.orden.domain.service.OrdenServiceImpl ordenService;
+  @Autowired private com.tano.sales.orden.application.service.OrdenServiceImpl ordenService;
 
   /** Test saving a new Orden. */
   @Test

@@ -4,11 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-import com.tano.sales.detalleorden.domain.ports.spi.DetalleOrdenSpiPort;
-import com.tano.sales.detalleorden.domain.service.DetalleOrdenServiceImpl;
-import com.tano.sales.detalleorden.dto.DetalleOrdenRequestDto;
-import com.tano.sales.detalleorden.dto.DetalleOrdenResponseDto;
-import com.tano.sales.detalleorden.projection.DetalleOrdenProjection;
+import com.tano.sales.datos.detalleorden.projection.DetalleOrdenProjection;
+import com.tano.sales.detalleorden.application.dto.DetalleOrdenRequestDto;
+import com.tano.sales.detalleorden.application.dto.DetalleOrdenResponseDto;
+import com.tano.sales.detalleorden.application.ports.out.DetalleOrdenDatosPort;
+import com.tano.sales.detalleorden.application.service.DetalleOrdenServiceImpl;
 import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,7 +25,7 @@ import org.mockito.MockitoAnnotations;
  */
 class DetalleOrdenServiceTest {
 
-  @Mock private DetalleOrdenSpiPort detalleOrdenSpiPort;
+  @Mock private DetalleOrdenDatosPort detalleOrdenDatosPort;
 
   @InjectMocks private DetalleOrdenServiceImpl detalleOrdenService;
 
@@ -38,16 +38,17 @@ class DetalleOrdenServiceTest {
   @Test
   @DisplayName("Save DetalleOrden")
   void testSaveDetalleOrden() {
-    DetalleOrdenRequestDto requestDto = new DetalleOrdenRequestDto();
+    DetalleOrdenRequestDto requestDto = new DetalleOrdenRequestDto(null, null, null, null, null);
     // minimal setup for requestDto if needed
 
-    DetalleOrdenResponseDto responseDto = new DetalleOrdenResponseDto();
-    when(detalleOrdenSpiPort.save(any())).thenReturn(responseDto);
+    DetalleOrdenResponseDto responseDto =
+        new DetalleOrdenResponseDto(null, null, null, null, null, null, null);
+    when(detalleOrdenDatosPort.save(any())).thenReturn(responseDto);
 
     DetalleOrdenResponseDto result = detalleOrdenService.save(requestDto);
 
     assertNotNull(result);
-    verify(detalleOrdenSpiPort, times(1)).save(any());
+    verify(detalleOrdenDatosPort, times(1)).save(any());
   }
 
   /** Test updating a DetalleOrden. */
@@ -55,15 +56,16 @@ class DetalleOrdenServiceTest {
   @DisplayName("Update DetalleOrden")
   void testUpdateDetalleOrden() {
     Long id = 1L;
-    DetalleOrdenRequestDto requestDto = new DetalleOrdenRequestDto();
+    DetalleOrdenRequestDto requestDto = new DetalleOrdenRequestDto(null, null, null, null, null);
 
-    DetalleOrdenResponseDto responseDto = new DetalleOrdenResponseDto();
-    when(detalleOrdenSpiPort.update(eq(id), any())).thenReturn(responseDto);
+    DetalleOrdenResponseDto responseDto =
+        new DetalleOrdenResponseDto(null, null, null, null, null, null, null);
+    when(detalleOrdenDatosPort.update(eq(id), any())).thenReturn(responseDto);
 
     DetalleOrdenResponseDto result = detalleOrdenService.update(id, requestDto);
 
     assertNotNull(result);
-    verify(detalleOrdenSpiPort, times(1)).update(eq(id), any());
+    verify(detalleOrdenDatosPort, times(1)).update(eq(id), any());
   }
 
   /** Test finding a DetalleOrden by id. */
@@ -72,12 +74,12 @@ class DetalleOrdenServiceTest {
   void testFindById() {
     Long id = 1L;
     DetalleOrdenProjection projection = mock(DetalleOrdenProjection.class);
-    when(detalleOrdenSpiPort.findById(id)).thenReturn(projection);
+    when(detalleOrdenDatosPort.findById(id)).thenReturn(projection);
 
     DetalleOrdenProjection result = detalleOrdenService.findById(id);
 
     assertNotNull(result);
-    verify(detalleOrdenSpiPort, times(1)).findById(id);
+    verify(detalleOrdenDatosPort, times(1)).findById(id);
   }
 
   /** Test finding all DetalleOrden. */
@@ -86,13 +88,13 @@ class DetalleOrdenServiceTest {
   void testFindAll() {
     List<DetalleOrdenProjection> list =
         Collections.singletonList(mock(DetalleOrdenProjection.class));
-    when(detalleOrdenSpiPort.findAll()).thenReturn(list);
+    when(detalleOrdenDatosPort.findAll()).thenReturn(list);
 
     List<DetalleOrdenProjection> result = detalleOrdenService.findAll();
 
     assertNotNull(result);
     assertFalse(result.isEmpty());
-    verify(detalleOrdenSpiPort, times(1)).findAll();
+    verify(detalleOrdenDatosPort, times(1)).findAll();
   }
 
   /** Test deleting a DetalleOrden by id. */
@@ -103,6 +105,6 @@ class DetalleOrdenServiceTest {
 
     detalleOrdenService.deleteById(id);
 
-    verify(detalleOrdenSpiPort, times(1)).deleteById(id);
+    verify(detalleOrdenDatosPort, times(1)).deleteById(id);
   }
 }

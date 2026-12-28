@@ -45,3 +45,9 @@ pasos_completados:
   - build
   - pruebas
   - golden-master
+- id: extraer-capa-datos
+  fecha: 2026-12-28T22:27:13Z
+  verificaciones:
+  - build
+  - pruebas
+  - pruebas-capa-datos

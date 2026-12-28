@@ -12,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 public class ClienteTest {
 
-  @Autowired private com.tano.sales.cliente.domain.service.ClienteServiceImpl clienteService;
+  @Autowired private com.tano.sales.cliente.application.service.ClienteServiceImpl clienteService;
 
   /** Test saving a new Cliente. */
   @Test
