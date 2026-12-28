@@ -1,0 +1,210 @@
+dependencias:
+  - coordenadas: org.springframework.boot:spring-boot-starter-data-jpa:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-logging:jar:3.4.4
+    alcance: compile
+  - coordenadas: ch.qos.logback:logback-classic:jar:1.5.18
+    alcance: compile
+  - coordenadas: ch.qos.logback:logback-core:jar:1.5.18
+    alcance: compile
+  - coordenadas: org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3
+    alcance: compile
+  - coordenadas: org.apache.logging.log4j:log4j-api:jar:2.24.3
+    alcance: compile
+  - coordenadas: org.slf4j:jul-to-slf4j:jar:2.0.17
+    alcance: compile
+  - coordenadas: jakarta.annotation:jakarta.annotation-api:jar:2.1.1
+    alcance: compile
+  - coordenadas: org.yaml:snakeyaml:jar:2.3
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-jdbc:jar:3.4.4
+    alcance: compile
+  - coordenadas: com.zaxxer:HikariCP:jar:5.1.0
+    alcance: compile
+  - coordenadas: org.springframework:spring-jdbc:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.hibernate.orm:hibernate-core:jar:6.6.11.Final
+    alcance: compile
+  - coordenadas: jakarta.persistence:jakarta.persistence-api:jar:3.1.0
+    alcance: compile
+  - coordenadas: jakarta.transaction:jakarta.transaction-api:jar:2.0.1
+    alcance: compile
+  - coordenadas: org.jboss.logging:jboss-logging:jar:3.6.1.Final
+    alcance: compile
+  - coordenadas: org.hibernate.common:hibernate-commons-annotations:jar:7.0.3.Final
+    alcance: runtime
+  - coordenadas: io.smallrye:jandex:jar:3.2.0
+    alcance: runtime
+  - coordenadas: com.fasterxml:classmate:jar:1.7.0
+    alcance: compile
+  - coordenadas: net.bytebuddy:byte-buddy:jar:1.15.11
+    alcance: runtime
+  - coordenadas: org.glassfish.jaxb:jaxb-runtime:jar:4.0.5
+    alcance: runtime
+  - coordenadas: org.glassfish.jaxb:jaxb-core:jar:4.0.5
+    alcance: runtime
+  - coordenadas: org.eclipse.angus:angus-activation:jar:2.0.2
+    alcance: runtime
+  - coordenadas: org.glassfish.jaxb:txw2:jar:4.0.5
+    alcance: runtime
+  - coordenadas: com.sun.istack:istack-commons-runtime:jar:4.1.2
+    alcance: runtime
+  - coordenadas: jakarta.inject:jakarta.inject-api:jar:2.0.1
+    alcance: runtime
+  - coordenadas: org.antlr:antlr4-runtime:jar:4.13.0
+    alcance: compile
+  - coordenadas: org.springframework.data:spring-data-jpa:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.data:spring-data-commons:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework:spring-orm:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-context:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-aop:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-tx:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-beans:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.slf4j:slf4j-api:jar:2.0.17
+    alcance: compile
+  - coordenadas: org.springframework:spring-aspects:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.aspectj:aspectjweaver:jar:1.9.23
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-validation:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.39
+    alcance: compile
+  - coordenadas: org.hibernate.validator:hibernate-validator:jar:8.0.2.Final
+    alcance: compile
+  - coordenadas: jakarta.validation:jakarta.validation-api:jar:3.0.2
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-web:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-json:jar:3.4.4
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.core:jackson-databind:jar:2.18.3
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.core:jackson-annotations:jar:2.18.3
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.core:jackson-core:jar:2.18.3
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.18.3
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.18.3
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.18.3
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-tomcat:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.39
+    alcance: compile
+  - coordenadas: org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.39
+    alcance: compile
+  - coordenadas: org.springframework:spring-web:jar:6.2.5
+    alcance: compile
+  - coordenadas: io.micrometer:micrometer-observation:jar:1.14.5
+    alcance: compile
+  - coordenadas: io.micrometer:micrometer-commons:jar:1.14.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-webmvc:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-expression:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-devtools:jar:3.4.4
+    alcance: runtime
+  - coordenadas: org.springframework.boot:spring-boot:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-autoconfigure:jar:3.4.4
+    alcance: compile
+  - coordenadas: org.springframework.boot:spring-boot-starter-test:jar:3.4.4
+    alcance: test
+  - coordenadas: org.springframework.boot:spring-boot-test:jar:3.4.4
+    alcance: test
+  - coordenadas: org.springframework.boot:spring-boot-test-autoconfigure:jar:3.4.4
+    alcance: test
+  - coordenadas: com.jayway.jsonpath:json-path:jar:2.9.0
+    alcance: test
+  - coordenadas: jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2
+    alcance: compile
+  - coordenadas: jakarta.activation:jakarta.activation-api:jar:2.1.3
+    alcance: compile
+  - coordenadas: net.minidev:json-smart:jar:2.5.2
+    alcance: test
+  - coordenadas: net.minidev:accessors-smart:jar:2.5.2
+    alcance: test
+  - coordenadas: org.ow2.asm:asm:jar:9.7.1
+    alcance: test
+  - coordenadas: org.assertj:assertj-core:jar:3.26.3
+    alcance: test
+  - coordenadas: org.awaitility:awaitility:jar:4.2.2
+    alcance: test
+  - coordenadas: org.hamcrest:hamcrest:jar:2.2
+    alcance: test
+  - coordenadas: org.junit.jupiter:junit-jupiter:jar:5.11.4
+    alcance: test
+  - coordenadas: org.junit.jupiter:junit-jupiter-api:jar:5.11.4
+    alcance: test
+  - coordenadas: org.opentest4j:opentest4j:jar:1.3.0
+    alcance: test
+  - coordenadas: org.junit.platform:junit-platform-commons:jar:1.11.4
+    alcance: test
+  - coordenadas: org.apiguardian:apiguardian-api:jar:1.1.2
+    alcance: test
+  - coordenadas: org.junit.jupiter:junit-jupiter-params:jar:5.11.4
+    alcance: test
+  - coordenadas: org.junit.jupiter:junit-jupiter-engine:jar:5.11.4
+    alcance: test
+  - coordenadas: org.junit.platform:junit-platform-engine:jar:1.11.4
+    alcance: test
+  - coordenadas: org.mockito:mockito-core:jar:5.14.2
+    alcance: test
+  - coordenadas: net.bytebuddy:byte-buddy-agent:jar:1.15.11
+    alcance: test
+  - coordenadas: org.objenesis:objenesis:jar:3.3
+    alcance: test
+  - coordenadas: org.mockito:mockito-junit-jupiter:jar:5.14.2
+    alcance: test
+  - coordenadas: org.skyscreamer:jsonassert:jar:1.5.3
+    alcance: test
+  - coordenadas: com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1
+    alcance: test
+  - coordenadas: org.springframework:spring-core:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-jcl:jar:6.2.5
+    alcance: compile
+  - coordenadas: org.springframework:spring-test:jar:6.2.5
+    alcance: test
+  - coordenadas: org.xmlunit:xmlunit-core:jar:2.10.0
+    alcance: test
+  - coordenadas: org.mapstruct:mapstruct:jar:1.5.5.Final
+    alcance: compile
+  - coordenadas: org.mapstruct:mapstruct-processor:jar:1.5.5.Final
+    alcance: provided
+  - coordenadas: org.springdoc:springdoc-openapi-starter-webmvc-ui:jar:2.1.0
+    alcance: compile
+  - coordenadas: org.springdoc:springdoc-openapi-starter-webmvc-api:jar:2.1.0
+    alcance: compile
+  - coordenadas: org.springdoc:springdoc-openapi-starter-common:jar:2.1.0
+    alcance: compile
+  - coordenadas: io.swagger.core.v3:swagger-core-jakarta:jar:2.2.9
+    alcance: compile
+  - coordenadas: org.apache.commons:commons-lang3:jar:3.17.0
+    alcance: compile
+  - coordenadas: io.swagger.core.v3:swagger-annotations-jakarta:jar:2.2.9
+    alcance: compile
+  - coordenadas: io.swagger.core.v3:swagger-models-jakarta:jar:2.2.9
+    alcance: compile
+  - coordenadas: com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.18.3
+    alcance: compile
+  - coordenadas: org.webjars:swagger-ui:jar:4.18.2
+    alcance: compile
+modulos:
+  - nombre: com.tano:sales
+    loc: 2368
+    cobertura: null
+sbom: modernization/bom.json
