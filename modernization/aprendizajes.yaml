@@ -1,0 +1,44 @@
+- paso: reparar-build
+  firma: "Compilation failure: *MapperImpl not generated / cannot find symbol"
+  problema: MapStruct no generaba los *MapperImpl porque maven-compiler-plugin no
+    declaraba mapstruct-processor en annotationProcessorPaths
+  correccion: Anadir bloque maven-compiler-plugin con annotationProcessorPaths para
+    mapstruct-processor en pom.xml
+  archivos:
+  - pom.xml
+  fecha: 2026-12-28T20:42:24Z
+- paso: reparar-build
+  firma: "Projection type mismatch: Date vs LocalDate and FK projection returned null"
+  problema: Proyecciones declaraban fechas java.util.Date frente a entidades LocalDate
+    y los ids foraneos no traian @Value SpEL; los findProjectionById no tenian @Query
+    JPQL
+  correccion: "Fechas a LocalDate, @Value SpEL para ids foraneos y @Query JPQL con\
+    \ @Param en los repositorios"
+  archivos:
+  - ClienteProjection
+  - OrdenProjection
+  - DetalleOrdenProjection
+  - ClienteRepository
+  - OrdenRepository
+  - ProductoRepository
+  - DetalleOrdenRepository
+  fecha: 2026-12-28T20:42:25Z
+- paso: reparar-build
+  firma: "Failed to configure DataSource: no embedded datasource defined"
+  problema: La app no tenia datasource ni driver configurado y no podia arrancar para
+    capturar el golden master
+  correccion: Anadir H2 runtime en pom.xml y application.properties con jdbc:h2:mem
+    y ddl-auto=create-drop
+  archivos:
+  - pom.xml
+  - application.properties
+  fecha: 2026-12-28T20:42:25Z
+- paso: reparar-build
+  firma: "DetalleOrdenServiceTest: <n> failures, mock not stubbed"
+  problema: '@ExtendWith(SpringExtension.class) en un test de Mockito rompia la inyeccion
+    de @InjectMocks'
+  correccion: "Quitar @ExtendWith(SpringExtension.class) y sus imports, sin tocar\
+    \ aserciones"
+  archivos:
+  - DetalleOrdenServiceTest
+  fecha: 2026-12-28T20:42:25Z
