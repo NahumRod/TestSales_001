@@ -33,3 +33,9 @@ pasos_completados:
   - pruebas
   - golden-master
   - sin-cves-nuevas
+- id: alinear-build
+  fecha: 2026-12-28T21:35:30Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
