@@ -65,3 +65,9 @@ pasos_completados:
   - pruebas
   - golden-master
   - archunit
+- id: agregar-v2
+  fecha: 2026-12-28T22:41Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master

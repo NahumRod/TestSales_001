@@ -1,0 +1,47 @@
+endpoint: /v2/clientes
+legado: /v1/clientes
+sobre:
+  exito: { data: "<recurso>", meta: { page: 0, size: "<n>", total: "<n>" } }
+  error: "RFC 9457 ProblemDetail (application/problem+json)"
+# entrada: campo v2 -> campo de ClienteRequestDto (v1)
+entrada:
+  firstName: nombre
+  lastName: apellido
+  gender: genero
+  dateOfBirth: fechaNacimiento
+  email: email
+  phone: telefono
+  address.street: direccion
+  address.city: ciudad
+  address.postalCode: codigoPostal
+  address.country: pais
+  maritalStatus: estadoCivil
+  annualIncome: ingresosAnuales
+  active: activo
+  customerType: tipoCliente
+  comments: comentarios
+  loyaltyPoints: puntosFidelidad
+  riskLevel: nivelRiesgo
+  createdBy: usuarioCreacion
+# salida: campo legado -> ruta en el sobre v2
+salida:
+  clienteId: data.customer.id
+  nombre: data.customer.firstName
+  apellido: data.customer.lastName
+  genero: data.customer.gender
+  fechaNacimiento: data.customer.dateOfBirth
+  email: data.customer.email
+  telefono: data.customer.phone
+  direccion: data.customer.address.street
+  ciudad: data.customer.address.city
+  codigoPostal: data.customer.address.postalCode
+  pais: data.customer.address.country
+  estadoCivil: data.customer.maritalStatus
+  ingresosAnuales: data.customer.annualIncome
+  fechaRegistro: data.customer.registrationDate
+  activo: data.customer.active
+  tipoCliente: data.customer.customerType
+  comentarios: data.customer.comments
+  puntosFidelidad: data.customer.loyaltyPoints
+  nivelRiesgo: data.customer.riskLevel
+  usuarioCreacion: data.customer.createdBy

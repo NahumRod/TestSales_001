@@ -107,3 +107,22 @@
   archivos:
   - src
   fecha: 2026-12-28T21:34:36Z
+- paso: agregar-v2
+  firma: "incompatible types: HttpResponse<T> conforms to Result / TestRestTemplate\
+    \ no existe en Spring Boot <n>"
+  problema: "Las pruebas v2 se generaron con TestRestTemplate y Jackson 2 (org.springframework.boot.test.web.client\
+    \ / com.fasterxml.jackson), eliminados en Boot 4.2; ademas las vistas *V2View\
+    \ eran planas y contradecian los mapeos data.customer/data.order/etc."
+  correccion: Reescritas las pruebas v2 con java.net.http + tools.jackson.databind
+    (Jackson 3) y helpers static Result; vistas *V2View reescritas como wrappers anidados
+    (Customer/Order/Product/OrderDetail) segun mapeos y api-contract.md.
+  archivos:
+  - src/test/java/com/tano/sales/cliente/v2
+  - src/test/java/com/tano/sales/orden/v2
+  - src/test/java/com/tano/sales/producto/v2
+  - src/test/java/com/tano/sales/detalleorden/v2
+  - src/main/java/com/tano/sales/cliente/adapters/in/web/v2
+  - src/main/java/com/tano/sales/orden/adapters/in/web/v2
+  - src/main/java/com/tano/sales/producto/adapters/in/web/v2
+  - src/main/java/com/tano/sales/detalleorden/adapters/in/web/v2
+  fecha: 2026-12-28T22:40:01Z

@@ -1,0 +1,23 @@
+endpoint: /v2/productos
+legado: /v1/productos
+sobre:
+  exito: { data: "<recurso>", meta: { page: 0, size: "<n>", total: "<n>" } }
+  error: "RFC 9457 ProblemDetail (application/problem+json)"
+entrada:
+  name: nombre
+  description: descripcion
+  unitPrice: precioUnitario
+  category: categoria
+  stock: stock
+  status: estado
+  createdBy: usuarioCreacion
+salida:
+  productoId: data.product.id
+  nombre: data.product.name
+  descripcion: data.product.description
+  precioUnitario: data.product.unitPrice
+  categoria: data.product.category
+  stock: data.product.stock
+  estado: data.product.status
+  fechaAlta: data.product.createdAt
+  usuarioCreacion: data.product.createdBy

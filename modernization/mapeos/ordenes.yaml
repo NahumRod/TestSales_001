@@ -1,0 +1,22 @@
+endpoint: /v2/ordenes
+legado: /v1/ordenes
+sobre:
+  exito: { data: "<recurso>", meta: { page: 0, size: "<n>", total: "<n>" } }
+  error: "RFC 9457 ProblemDetail (application/problem+json)"
+entrada:
+  customerId: clienteId
+  orderDate: fechaOrden
+  status: estado
+  total: totalOrden
+  paymentMethod: metodoPago
+  notes: notas
+  createdBy: usuarioCreacion
+salida:
+  ordenId: data.order.id
+  clienteId: data.order.customerId
+  fechaOrden: data.order.orderDate
+  estado: data.order.status
+  totalOrden: data.order.total
+  metodoPago: data.order.paymentMethod
+  notas: data.order.notes
+  usuarioCreacion: data.order.createdBy
