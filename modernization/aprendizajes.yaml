@@ -78,3 +78,12 @@
   archivos:
   - pom.xml
   fecha: 2026-12-28T21:24:26Z
+- paso: boot-3.5-a-4
+  firma: "dependency-check: swagger-ui-<n>.jar DOMPurify CVE-<n>-<n> CVSS <n> failBuildOnCVSS=<n>"
+  problema: springdoc 3.0.3 traido por la receta trae swagger-ui 5.32.2 con DOMPurify
+    3.3.2 vulnerable
+  correccion: "Subir springdoc.version a 3.3.1 (ultima 3.x), que trae swagger-ui 5.36.0;\
+    \ CVE-2026-144292 ya estaba suprimida y CVE-2026-140391 es unscored"
+  archivos:
+  - pom.xml
+  fecha: 2026-12-28T21:28:52Z

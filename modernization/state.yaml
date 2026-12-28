@@ -26,3 +26,10 @@ pasos_completados:
   - build
   - pruebas
   - golden-master
+- id: boot-3.5-a-4
+  fecha: 2026-12-28T21:29:30Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
+  - sin-cves-nuevas
