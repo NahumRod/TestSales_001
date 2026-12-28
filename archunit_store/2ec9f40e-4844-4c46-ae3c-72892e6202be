@@ -1,0 +1,4 @@
+Class <com.tano.sales.cliente.domain.service.ClienteServiceImpl> is annotated with <org.springframework.stereotype.Service> in (ClienteServiceImpl.java:0)
+Class <com.tano.sales.detalleorden.domain.service.DetalleOrdenServiceImpl> is annotated with <org.springframework.stereotype.Service> in (DetalleOrdenServiceImpl.java:0)
+Class <com.tano.sales.orden.domain.service.OrdenServiceImpl> is annotated with <org.springframework.stereotype.Service> in (OrdenServiceImpl.java:0)
+Class <com.tano.sales.producto.domain.service.ProductoServiceImpl> is annotated with <org.springframework.stereotype.Service> in (ProductoServiceImpl.java:0)

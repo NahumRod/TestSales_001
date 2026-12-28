@@ -1,0 +1,8 @@
+#
+#Mon Dec 28 20:47:34 UTC 2026
+fields\ should\ not\ be\ annotated\ with\ @Autowired=a5627765-0b1a-4a3a-ad08-6240388c5ca3
+no\ classes\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['javax.persistence..',\ 'javax.servlet..',\ 'javax.validation..',\ 'javax.ws.rs..',\ 'javax.ejb..',\ 'javax.inject..',\ 'javax.annotation..']=79033a3f-b2b1-4937-97c3-e16e9d0c9b26
+no\ classes\ that\ reside\ in\ a\ package\ '..adapters.in..'\ should\ depend\ on\ classes\ that\ reside\ in\ a\ package\ '..adapters.out..'=226fadc7-8729-43cb-97ee-46e21264237e
+classes\ that\ reside\ in\ a\ package\ '..dto..'\ and\ are\ not\ interfaces\ should\ be\ records=746a5fa2-d5ae-4eb1-b015-0e538a6f52b3
+slices\ matching\ 'com.tano.sales.(*)..'\ should\ be\ free\ of\ cycles=3da1d904-6487-49ed-b8b0-a5be70edb7cf
+no\ classes\ that\ reside\ in\ a\ package\ '..domain..'\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['org.springframework..',\ 'jakarta.persistence..',\ 'tools.jackson..',\ 'com.fasterxml.jackson..',\ '..adapters..']=2ec9f40e-4844-4c46-ae3c-72892e6202be

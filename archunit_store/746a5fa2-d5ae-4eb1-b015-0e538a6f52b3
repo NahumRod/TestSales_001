@@ -1,0 +1,8 @@
+Class <com.tano.sales.cliente.dto.ClienteRequestDto> is no record in (ClienteRequestDto.java:0)
+Class <com.tano.sales.cliente.dto.ClienteResponseDto> is no record in (ClienteResponseDto.java:0)
+Class <com.tano.sales.detalleorden.dto.DetalleOrdenRequestDto> is no record in (DetalleOrdenRequestDto.java:0)
+Class <com.tano.sales.detalleorden.dto.DetalleOrdenResponseDto> is no record in (DetalleOrdenResponseDto.java:0)
+Class <com.tano.sales.orden.dto.OrdenRequestDto> is no record in (OrdenRequestDto.java:0)
+Class <com.tano.sales.orden.dto.OrdenResponseDto> is no record in (OrdenResponseDto.java:0)
+Class <com.tano.sales.producto.dto.ProductoRequestDto> is no record in (ProductoRequestDto.java:0)
+Class <com.tano.sales.producto.dto.ProductoResponseDto> is no record in (ProductoResponseDto.java:0)
