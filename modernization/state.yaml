@@ -20,3 +20,9 @@ pasos_completados:
   - pruebas
   - golden-master
   - sin-cves-nuevas
+- id: java-a-objetivo
+  fecha: 2026-12-28T21:26:05Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
