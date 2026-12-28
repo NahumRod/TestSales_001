@@ -51,3 +51,10 @@ pasos_completados:
   - build
   - pruebas
   - pruebas-capa-datos
+- id: api-a-sdk-datos
+  fecha: 2026-12-28T22:28:02Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
+  - archunit
