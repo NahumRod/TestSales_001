@@ -7,3 +7,9 @@ aprobaciones:
     fecha: 2026-12-28T20:49:13Z
     comentario: Aprobacion registrada por el agente en ejecucion directa (sin portal);
       la revision humana del plan debe confirmarla antes de la fase 4
+pasos_completados:
+- id: reparar-build
+  fecha: 2026-12-28T20:51:12Z
+  verificaciones:
+  - build
+  - pruebas

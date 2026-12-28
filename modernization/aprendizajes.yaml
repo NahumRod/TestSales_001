@@ -42,3 +42,11 @@
   archivos:
   - DetalleOrdenServiceTest
   fecha: 2026-12-28T20:42:25Z
+- paso: reparar-build
+  firma: Permission denied executing <ruta> (error <n>)
+  problema: "mvnw estaba versionado con modo 100644 sin bit de ejecucion, asi que\
+    \ ./mvnw no podia ejecutarse"
+  correccion: "chmod +x mvnw (100644 -> 100755), sin tocar el contenido del script"
+  archivos:
+  - mvnw
+  fecha: 2026-12-28T20:52:37Z

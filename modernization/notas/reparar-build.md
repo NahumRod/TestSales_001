@@ -63,3 +63,11 @@ consigna de la ejecución sí lo pide).
 
 `./mvnw -B verify`: BUILD SUCCESS, 21 pruebas, 0 fallos. El golden master
 (`kit golden capture` + `kit golden verify`) reproduce 33/33 casos.
+
+## Fase 4 — bit de ejecución de `mvnw`
+
+Al re-ejecutar el paso en la fase 4, `./mvnw` fallaba con
+`Permission denied` (error 13): el wrapper estaba versionado con modo
+`100644` en git. Corrección manual: `chmod +x mvnw` (cambio de modo
+`100644` → `100755`), sin tocar el contenido del script. Verificado con
+`kit step complete . reparar-build` (build y pruebas en verde con JDK 17).
