@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * service.
  */
 @RestController
-@RequestMapping("/clientes")
+@RequestMapping("/v1/clientes")
 public class ClienteControllerImplementation implements ClienteControllerDefinition {
 
   private final ClienteApiPort clienteApiPort;

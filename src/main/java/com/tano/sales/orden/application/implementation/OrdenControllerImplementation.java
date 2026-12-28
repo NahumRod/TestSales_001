@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** REST controller implementation for Orden entity. Delegates calls to the OrdenApiPort service. */
 @RestController
-@RequestMapping("/ordenes")
+@RequestMapping("/v1/ordenes")
 public class OrdenControllerImplementation implements OrdenControllerDefinition {
 
   private final OrdenApiPort ordenApiPort;

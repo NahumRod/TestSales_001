@@ -3,7 +3,7 @@ arranque:
   url: http://localhost:18080
   salud: /
   espera_seg: 180
-prefijo: ""
+prefijo: "/v1"
 ignorar_campos:
 - timestamp
 - fechaGeneracion
@@ -11,7 +11,37 @@ ignorar_campos:
 - fechaRegistro
 - trace
 reemplazos: []
-diferencias_aceptadas: []
+diferencias_aceptadas:
+- flujo: post
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: put-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: get-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: get
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: delete-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
 casos:
 - flujo: post
   nombre: tipico

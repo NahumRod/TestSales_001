@@ -39,3 +39,9 @@ pasos_completados:
   - build
   - pruebas
   - golden-master
+- id: publicar-v1
+  fecha: 2026-12-28T22:04:51Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master

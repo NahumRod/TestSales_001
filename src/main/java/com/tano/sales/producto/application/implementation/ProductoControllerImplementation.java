@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
  * REST controller implementation for Producto entity. Delegates calls to ProductoApiPort service.
  */
 @RestController
-@RequestMapping("/productos")
+@RequestMapping("/v1/productos")
 public class ProductoControllerImplementation implements ProductoControllerDefinition {
 
   private final ProductoApiPort productoApiPort;

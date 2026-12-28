@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * service.
  */
 @RestController
-@RequestMapping("/detalleorden")
+@RequestMapping("/v1/detalleorden")
 public class DetalleOrdenControllerImplementation implements DetalleOrdenControllerDefinition {
 
   private final DetalleOrdenApiPort detalleOrdenApiPort;
