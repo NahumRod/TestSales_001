@@ -1,0 +1,8 @@
+repo: https://github.com/NahumRod/TestSales_001
+rama_base: master
+java: 25
+spring_boot: "4.2"
+sdks: []
+proveedor: propio
+modelo: muse-glimmer-1.5
+tope_usd: 200.0
