@@ -87,3 +87,23 @@
   archivos:
   - pom.xml
   fecha: 2026-12-28T21:28:52Z
+- paso: alinear-build
+  firma: Skipping JaCoCo execution due to missing execution data file
+  problema: "El argLine fijo de maven-surefire-plugin con el agente de Mockito pisaba\
+    \ la propiedad argLine que inyecta jacoco:prepare-agent, asi que el agente de\
+    \ JaCoCo nunca se cargaba y no se generaba jacoco.exec"
+  correccion: "Cambiar el argLine de Surefire a ${argLine} -javaagent:${org.mockito:mockito-core:jar}\
+    \ para combinar ambos agentes; verificado jacoco.exec e informe en target/site/jacoco\
+    \ y 27 pruebas en verde"
+  archivos:
+  - pom.xml
+  fecha: 2026-12-28T21:34:36Z
+- paso: alinear-build
+  firma: spotless:check The following files had format violations
+  problema: "El codigo tenia formato mixto de tabulaciones y espacios incompatible\
+    \ con googleJavaFormat GOOGLE, 79 archivos con violaciones"
+  correccion: "./mvnw spotless:apply en un commit separado, solo de formato, sin cambios\
+    \ semanticos; verify completo en verde"
+  archivos:
+  - src
+  fecha: 2026-12-28T21:34:36Z
