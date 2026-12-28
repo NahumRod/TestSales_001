@@ -5,18 +5,18 @@ import com.tano.sales.detalleorden.domain.ports.spi.DetalleOrdenSpiPort;
 import com.tano.sales.detalleorden.domain.ports.api.DetalleOrdenApiPort;
 import com.tano.sales.detalleorden.dto.DetalleOrdenRequestDto;
 import com.tano.sales.detalleorden.dto.DetalleOrdenResponseDto;
+import com.tano.sales.detalleorden.projection.DetalleOrdenProjection;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -27,7 +27,6 @@ import static org.mockito.Mockito.*;
  *
  * Tests cover save, update, findById, findAll, and deleteById methods.
  */
-@ExtendWith(SpringExtension.class)
 class DetalleOrdenServiceTest {
 
     @Mock
@@ -84,12 +83,12 @@ class DetalleOrdenServiceTest {
     @DisplayName("Find DetalleOrden by ID")
     void testFindById() {
         Long id = 1L;
-        DetalleOrdenResponseDto responseDto = new DetalleOrdenResponseDto();
-        when(detalleOrdenSpiPort.findById(id)).thenReturn(Optional.of(responseDto));
+        DetalleOrdenProjection projection = mock(DetalleOrdenProjection.class);
+        when(detalleOrdenSpiPort.findById(id)).thenReturn(projection);
 
-        Optional<DetalleOrdenResponseDto> result = detalleOrdenService.findById(id);
+        DetalleOrdenProjection result = detalleOrdenService.findById(id);
 
-        assertTrue(result.isPresent());
+        assertNotNull(result);
         verify(detalleOrdenSpiPort, times(1)).findById(id);
     }
 
@@ -99,10 +98,10 @@ class DetalleOrdenServiceTest {
     @Test
     @DisplayName("Find all DetalleOrden")
     void testFindAll() {
-        List<DetalleOrdenResponseDto> list = Collections.singletonList(new DetalleOrdenResponseDto());
+        List<DetalleOrdenProjection> list = Collections.singletonList(mock(DetalleOrdenProjection.class));
         when(detalleOrdenSpiPort.findAll()).thenReturn(list);
 
-        List<DetalleOrdenResponseDto> result = detalleOrdenService.findAll();
+        List<DetalleOrdenProjection> result = detalleOrdenService.findAll();
 
         assertNotNull(result);
         assertFalse(result.isEmpty());

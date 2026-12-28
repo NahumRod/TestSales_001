@@ -1,7 +1,7 @@
 package com.tano.sales.cliente.projection;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
 
 /**
  * Projection interface for read-only access to Cliente entity fields.
@@ -37,7 +37,7 @@ public interface ClienteProjection {
      * Gets the birth date of the cliente.
      * @return fechaNacimiento
      */
-    Date getFechaNacimiento();
+    LocalDate getFechaNacimiento();
 
     /**
      * Gets the email address of the cliente.
@@ -91,7 +91,7 @@ public interface ClienteProjection {
      * Gets the registration date of the cliente.
      * @return fechaRegistro
      */
-    Date getFechaRegistro();
+    LocalDate getFechaRegistro();
 
     /**
      * Gets the active status of the cliente.

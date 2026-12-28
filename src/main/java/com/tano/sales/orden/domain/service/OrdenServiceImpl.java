@@ -27,7 +27,7 @@ public class OrdenServiceImpl implements OrdenApiPort {
      * @return the saved Orden projection
      */
     @Override
-    public OrdenProjection save(OrdenRequestDto dto) {
+    public com.tano.sales.orden.dto.OrdenResponseDto save(OrdenRequestDto dto) {
         return ordenSpiPort.save(dto);
     }
 
@@ -38,7 +38,7 @@ public class OrdenServiceImpl implements OrdenApiPort {
      * @return the updated Orden projection
      */
     @Override
-    public OrdenProjection update(Long id, OrdenRequestDto dto) {
+    public com.tano.sales.orden.dto.OrdenResponseDto update(Long id, OrdenRequestDto dto) {
         return ordenSpiPort.update(id, dto);
     }
 

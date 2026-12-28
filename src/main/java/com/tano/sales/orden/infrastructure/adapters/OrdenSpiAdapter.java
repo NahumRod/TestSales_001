@@ -7,6 +7,8 @@ import com.tano.sales.orden.projection.OrdenProjection;
 import com.tano.sales.orden.infrastructure.entity.Orden;
 import com.tano.sales.orden.infrastructure.exceptions.OrdenNotFoundException;
 import com.tano.sales.orden.infrastructure.mappers.OrdenMapper;
+import com.tano.sales.cliente.infrastructure.entity.Cliente;
+import com.tano.sales.cliente.infrastructure.repository.ClienteRepository;
 import com.tano.sales.orden.infrastructure.repository.OrdenRepository;
 import jakarta.transaction.Transactional;
 import java.util.List;
@@ -20,6 +22,7 @@ public class OrdenSpiAdapter implements OrdenSpiPort {
 
     private final OrdenMapper ordenMapper;
     private final OrdenRepository ordenRepository;
+    private final ClienteRepository clienteRepository;
 
     /**
      * Constructor injection of mapper and repository.
@@ -27,9 +30,10 @@ public class OrdenSpiAdapter implements OrdenSpiPort {
      * @param ordenMapper the mapper to convert between entity and DTOs
      * @param ordenRepository the repository for persistence operations
      */
-    public OrdenSpiAdapter(OrdenMapper ordenMapper, OrdenRepository ordenRepository) {
+    public OrdenSpiAdapter(OrdenMapper ordenMapper, OrdenRepository ordenRepository, ClienteRepository clienteRepository) {
         this.ordenMapper = ordenMapper;
         this.ordenRepository = ordenRepository;
+        this.clienteRepository = clienteRepository;
     }
 
     /**
@@ -42,6 +46,7 @@ public class OrdenSpiAdapter implements OrdenSpiPort {
     @Transactional
     public OrdenResponseDto save(OrdenRequestDto dto) {
         Orden entity = ordenMapper.toEntity(dto);
+        entity.setCliente(resolveCliente(dto.clienteId));
         Orden saved = ordenRepository.save(entity);
         return ordenMapper.toResponseDto(saved);
     }
@@ -62,8 +67,17 @@ public class OrdenSpiAdapter implements OrdenSpiPort {
         }
         Orden entity = ordenMapper.toEntity(dto);
         entity.setOrdenId(id);
+        entity.setCliente(resolveCliente(dto.clienteId));
         Orden updated = ordenRepository.save(entity);
         return ordenMapper.toResponseDto(updated);
+    }
+
+    private Cliente resolveCliente(Long clienteId) {
+        if (clienteId == null) {
+            throw new OrdenNotFoundException("Cliente not found with id: null");
+        }
+        return clienteRepository.findById(clienteId)
+                .orElseThrow(() -> new OrdenNotFoundException("Cliente not found with id: " + clienteId));
     }
 
     /**

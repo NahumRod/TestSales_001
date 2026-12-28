@@ -10,8 +10,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import com.tano.sales.ordenes.infrastructure.entity.Ordenes;
-import com.tano.sales.productos.infrastructure.entity.Productos;
+import com.tano.sales.orden.infrastructure.entity.Orden;
+import com.tano.sales.producto.infrastructure.entity.Producto;
 
 /**
  * Entity representing the detalle_orden table.
@@ -30,12 +30,12 @@ public class DetalleOrden {
     /** Foreign key to ordenes table */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "orden_id", nullable = false)
-    private Ordenes orden;
+    private Orden orden;
 
     /** Foreign key to productos table */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "producto_id", nullable = false)
-    private Productos producto;
+    private Producto producto;
 
     /** Quantity of product ordered, must be greater than 0 */
     @Column(name = "cantidad", nullable = false, precision = 5)
@@ -63,19 +63,19 @@ public class DetalleOrden {
         this.detalleId = detalleId;
     }
 
-    public Ordenes getOrden() {
+    public Orden getOrden() {
         return orden;
     }
 
-    public void setOrden(Ordenes orden) {
+    public void setOrden(Orden orden) {
         this.orden = orden;
     }
 
-    public Productos getProducto() {
+    public Producto getProducto() {
         return producto;
     }
 
-    public void setProducto(Productos producto) {
+    public void setProducto(Producto producto) {
         this.producto = producto;
     }
 

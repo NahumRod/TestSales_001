@@ -20,7 +20,7 @@ public class OrdenDocumentation {
         long clienteId() default 0L;
 
         @Schema(description = "Date when the order was placed")
-        java.util.Date fechaOrden() default @java.lang.SuppressWarnings("");
+        String fechaOrden() default "";
 
         @Schema(description = "Current status of the order")
         String estado() default "";
@@ -50,7 +50,7 @@ public class OrdenDocumentation {
         long clienteId() default 0L;
 
         @Schema(description = "Date when the order was placed")
-        java.util.Date fechaOrden() default @java.lang.SuppressWarnings("");
+        String fechaOrden() default "";
 
         @Schema(description = "Current status of the order")
         String estado() default "";
@@ -74,18 +74,18 @@ public class OrdenDocumentation {
     public @interface OrdenControllerDocs {
 
         @Operation(summary = "Create a new order")
-        void createOrden();
+        String createOrden() default "";
 
         @Operation(summary = "Retrieve an order by its ID")
-        void getOrdenById();
+		String getOrdenById() default ""; 
 
         @Operation(summary = "Update an existing order")
-        void updateOrden();
+		String updateOrden() default ""; 
 
         @Operation(summary = "Delete an order by its ID")
-        void deleteOrden();
+		String deleteOrden() default ""; 
 
         @Operation(summary = "List all orders")
-        void listOrdenes();
+		String listOrdenes() default ""; 
     }
 }

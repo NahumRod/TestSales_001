@@ -2,6 +2,7 @@ package com.tano.sales.orden.infrastructure.mappers;
 
 import java.util.List;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import com.tano.sales.orden.infrastructure.entity.Orden;
 import com.tano.sales.orden.dto.OrdenRequestDto;
 import com.tano.sales.orden.dto.OrdenResponseDto;
@@ -19,6 +20,7 @@ public interface OrdenMapper {
      * @param dto the OrdenRequestDto
      * @return the mapped Orden entity
      */
+    @Mapping(ignore = true, target = "cliente")
     Orden toEntity(OrdenRequestDto dto);
 
     /**
@@ -27,6 +29,7 @@ public interface OrdenMapper {
      * @param entity the Orden entity
      * @return the mapped OrdenResponseDto
      */
+    @Mapping(source = "cliente.clienteId", target = "clienteId")
     OrdenResponseDto toResponseDto(Orden entity);
 
     /**

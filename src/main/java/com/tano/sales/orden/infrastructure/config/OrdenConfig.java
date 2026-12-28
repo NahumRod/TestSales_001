@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import com.tano.sales.orden.domain.ports.spi.OrdenSpiPort;
 import com.tano.sales.orden.infrastructure.adapters.OrdenSpiAdapter;
 import com.tano.sales.orden.infrastructure.mappers.OrdenMapper;
+import com.tano.sales.cliente.infrastructure.repository.ClienteRepository;
 import com.tano.sales.orden.infrastructure.repository.OrdenRepository;
 
 /**
@@ -16,7 +17,7 @@ import com.tano.sales.orden.infrastructure.repository.OrdenRepository;
 public class OrdenConfig {
 
     @Bean
-    public OrdenSpiPort ordenSpiPort(OrdenRepository ordenRepository, OrdenMapper ordenMapper) {
-        return new OrdenSpiAdapter(ordenRepository, ordenMapper);
+    public OrdenSpiPort ordenSpiPort(OrdenRepository ordenRepository, OrdenMapper ordenMapper, ClienteRepository clienteRepository) {
+        return new OrdenSpiAdapter(ordenMapper, ordenRepository, clienteRepository);
     }
 }

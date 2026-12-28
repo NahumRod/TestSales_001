@@ -5,7 +5,7 @@ import com.tano.sales.producto.dto.ProductoRequestDto;
 import com.tano.sales.producto.dto.ProductoResponseDto;
 import com.tano.sales.producto.infrastructure.entity.Producto;
 import com.tano.sales.producto.infrastructure.mappers.ProductoMapper;
-import com.tano.sales.producto.infrastructure.projection.ProductoProjection;
+import com.tano.sales.producto.projection.ProductoProjection;
 import com.tano.sales.producto.infrastructure.repository.ProductoRepository;
 import com.tano.sales.producto.infrastructure.exceptions.ProductoNotFoundException;
 import jakarta.transaction.Transactional;

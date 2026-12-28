@@ -5,6 +5,10 @@ import com.tano.sales.detalleorden.dto.DetalleOrdenRequestDto;
 import com.tano.sales.detalleorden.dto.DetalleOrdenResponseDto;
 import com.tano.sales.detalleorden.infrastructure.mappers.DetalleOrdenMapper;
 import com.tano.sales.detalleorden.infrastructure.repository.DetalleOrdenRepository;
+import com.tano.sales.orden.infrastructure.entity.Orden;
+import com.tano.sales.orden.infrastructure.repository.OrdenRepository;
+import com.tano.sales.producto.infrastructure.entity.Producto;
+import com.tano.sales.producto.infrastructure.repository.ProductoRepository;
 import com.tano.sales.detalleorden.projection.DetalleOrdenProjection;
 import com.tano.sales.detalleorden.infrastructure.exceptions.DetalleOrdenNotFoundException;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +23,8 @@ public class DetalleOrdenSpiAdapter implements DetalleOrdenSpiPort {
 
     private final DetalleOrdenRepository detalleOrdenRepository;
     private final DetalleOrdenMapper detalleOrdenMapper;
+    private final OrdenRepository ordenRepository;
+    private final ProductoRepository productoRepository;
 
     /**
      * Constructor injection of repository and mapper.
@@ -26,9 +32,11 @@ public class DetalleOrdenSpiAdapter implements DetalleOrdenSpiPort {
      * @param detalleOrdenRepository repository for DetalleOrden
      * @param detalleOrdenMapper mapper for DetalleOrden
      */
-    public DetalleOrdenSpiAdapter(DetalleOrdenRepository detalleOrdenRepository, DetalleOrdenMapper detalleOrdenMapper) {
+    public DetalleOrdenSpiAdapter(DetalleOrdenRepository detalleOrdenRepository, DetalleOrdenMapper detalleOrdenMapper, OrdenRepository ordenRepository, ProductoRepository productoRepository) {
         this.detalleOrdenRepository = detalleOrdenRepository;
         this.detalleOrdenMapper = detalleOrdenMapper;
+        this.ordenRepository = ordenRepository;
+        this.productoRepository = productoRepository;
     }
 
     /**
@@ -45,6 +53,8 @@ public class DetalleOrdenSpiAdapter implements DetalleOrdenSpiPort {
             throw new IllegalArgumentException("DetalleOrdenRequestDto cannot be null");
         }
         var entity = detalleOrdenMapper.toEntity(dto);
+        entity.setOrden(resolveOrden(dto.ordenId));
+        entity.setProducto(resolveProducto(dto.productoId));
         var saved = detalleOrdenRepository.save(entity);
         return detalleOrdenMapper.toResponseDto(saved);
     }
@@ -68,8 +78,26 @@ public class DetalleOrdenSpiAdapter implements DetalleOrdenSpiPort {
 
         var entity = detalleOrdenMapper.toEntity(dto);
         entity.setDetalleId(id);
+        entity.setOrden(resolveOrden(dto.ordenId));
+        entity.setProducto(resolveProducto(dto.productoId));
         var updated = detalleOrdenRepository.save(entity);
         return detalleOrdenMapper.toResponseDto(updated);
+    }
+
+    private Orden resolveOrden(Long ordenId) {
+        if (ordenId == null) {
+            throw new DetalleOrdenNotFoundException("Orden not found with id: null");
+        }
+        return ordenRepository.findById(ordenId)
+                .orElseThrow(() -> new DetalleOrdenNotFoundException("Orden not found with id: " + ordenId));
+    }
+
+    private Producto resolveProducto(Long productoId) {
+        if (productoId == null) {
+            throw new DetalleOrdenNotFoundException("Producto not found with id: null");
+        }
+        return productoRepository.findById(productoId)
+                .orElseThrow(() -> new DetalleOrdenNotFoundException("Producto not found with id: " + productoId));
     }
 
     /**

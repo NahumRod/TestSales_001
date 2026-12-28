@@ -2,6 +2,7 @@ package com.tano.sales.detalleorden.infrastructure.mappers;
 
 import java.util.List;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import com.tano.sales.detalleorden.infrastructure.entity.DetalleOrden;
 import com.tano.sales.detalleorden.dto.DetalleOrdenRequestDto;
 import com.tano.sales.detalleorden.dto.DetalleOrdenResponseDto;
@@ -19,6 +20,9 @@ public interface DetalleOrdenMapper {
      * @param dto the DetalleOrdenRequestDto
      * @return the DetalleOrden entity
      */
+    @Mapping(ignore = true, target = "orden")
+    @Mapping(ignore = true, target = "producto")
+    @Mapping(ignore = true, target = "subtotal")
     DetalleOrden toEntity(DetalleOrdenRequestDto dto);
 
     /**
@@ -27,6 +31,8 @@ public interface DetalleOrdenMapper {
      * @param entity the DetalleOrden entity
      * @return the DetalleOrdenResponseDto
      */
+    @Mapping(source = "orden.ordenId", target = "ordenId")
+    @Mapping(source = "producto.productoId", target = "productoId")
     DetalleOrdenResponseDto toResponseDto(DetalleOrden entity);
 
     /**

@@ -7,6 +7,8 @@ import com.tano.sales.detalleorden.domain.ports.spi.DetalleOrdenSpiPort;
 import com.tano.sales.detalleorden.infrastructure.adapters.DetalleOrdenSpiAdapter;
 import com.tano.sales.detalleorden.infrastructure.mappers.DetalleOrdenMapper;
 import com.tano.sales.detalleorden.infrastructure.repository.DetalleOrdenRepository;
+import com.tano.sales.orden.infrastructure.repository.OrdenRepository;
+import com.tano.sales.producto.infrastructure.repository.ProductoRepository;
 
 /**
  * Configuration class for DetalleOrden beans.
@@ -19,7 +21,9 @@ public class DetalleOrdenConfig {
     @Bean
     public DetalleOrdenSpiPort detalleOrdenSpiPort(
             DetalleOrdenRepository detalleOrdenRepository,
-            DetalleOrdenMapper detalleOrdenMapper) {
-        return new DetalleOrdenSpiAdapter(detalleOrdenRepository, detalleOrdenMapper);
+            DetalleOrdenMapper detalleOrdenMapper,
+            OrdenRepository ordenRepository,
+            ProductoRepository productoRepository) {
+        return new DetalleOrdenSpiAdapter(detalleOrdenRepository, detalleOrdenMapper, ordenRepository, productoRepository);
     }
 }

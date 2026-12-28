@@ -17,26 +17,16 @@ public class ProductoDocumentation {
     /**
      * Documentation for ProductoControllerDefinition interface.
      */
-    public interface ProductoControllerDefinitionDoc extends ProductoControllerDefinition {
-
-        @Override
+    public interface ProductoControllerDefinitionDoc {
         @Operation(summary = "Create a new Producto")
         ProductoResponseDto createProducto(@Schema(description = "Producto data to create") ProductoRequestDto productoRequestDto);
-
-        @Override
         @Operation(summary = "Get a Producto by its ID")
         ProductoResponseDto getProductoById(@Schema(description = "ID of the Producto to retrieve") Long productoId);
-
-        @Override
         @Operation(summary = "Update an existing Producto")
         ProductoResponseDto updateProducto(@Schema(description = "ID of the Producto to update") Long productoId,
                                           @Schema(description = "Updated Producto data") ProductoRequestDto productoRequestDto);
-
-        @Override
         @Operation(summary = "Delete a Producto by its ID")
         void deleteProducto(@Schema(description = "ID of the Producto to delete") Long productoId);
-
-        @Override
         @Operation(summary = "List all Productos")
         java.util.List<ProductoResponseDto> listProductos();
     }

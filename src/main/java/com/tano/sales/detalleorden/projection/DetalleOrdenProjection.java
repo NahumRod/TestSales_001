@@ -1,5 +1,7 @@
 package com.tano.sales.detalleorden.projection;
 
+import org.springframework.beans.factory.annotation.Value;
+
 /**
  * Projection interface for read-only access to DetalleOrden data.
  * Includes only primitive fields necessary for read operations.
@@ -16,12 +18,14 @@ public interface DetalleOrdenProjection {
      * Returns the identifier of the associated orden.
      * @return ordenId
      */
+    @Value("#{target.orden.ordenId}")
     Long getOrdenId();
 
     /**
      * Returns the identifier of the associated producto.
      * @return productoId
      */
+    @Value("#{target.producto.productoId}")
     Long getProductoId();
 
     /**

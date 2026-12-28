@@ -3,6 +3,8 @@ package com.tano.sales.detalleorden.infrastructure.repository;
 import com.tano.sales.detalleorden.infrastructure.entity.DetalleOrden;
 import com.tano.sales.detalleorden.projection.DetalleOrdenProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,12 +20,14 @@ public interface DetalleOrdenRepository extends JpaRepository<DetalleOrden, Long
      * @param id the ID of the DetalleOrden
      * @return an Optional containing the projected DetalleOrden, or empty if not found
      */
-    Optional<DetalleOrdenProjection> findProjectionById(Long id);
+    @Query("SELECT d FROM DetalleOrden d WHERE d.detalleId = :id")
+    Optional<DetalleOrdenProjection> findProjectionById(@Param("id") Long id);
 
     /**
      * Find all projections of DetalleOrden.
      *
      * @return a list of all projected DetalleOrden entities
      */
+    @Query("SELECT d FROM DetalleOrden d")
     List<DetalleOrdenProjection> findAllProjections();
 }

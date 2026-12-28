@@ -1,7 +1,8 @@
 package com.tano.sales.orden.projection;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
+import org.springframework.beans.factory.annotation.Value;
 
 /**
  * Read-only projection interface for Orden entity.
@@ -19,13 +20,14 @@ public interface OrdenProjection {
      * Gets the identifier of the client who placed the order.
      * @return the client ID
      */
+    @Value("#{target.cliente.clienteId}")
     Long getClienteId();
 
     /**
      * Gets the date when the order was placed.
      * @return the order date
      */
-    Date getFechaOrden();
+    LocalDate getFechaOrden();
 
     /**
      * Gets the current status of the order.

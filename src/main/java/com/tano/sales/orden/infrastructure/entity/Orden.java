@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import com.tano.sales.orden.infrastructure.entity.Cliente;
+import com.tano.sales.cliente.infrastructure.entity.Cliente;
 
 /**
  * Entity representing an order (ordenes) in the system.

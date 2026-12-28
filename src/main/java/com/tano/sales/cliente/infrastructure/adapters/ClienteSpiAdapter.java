@@ -6,7 +6,7 @@ import com.tano.sales.cliente.dto.ClienteResponseDto;
 import com.tano.sales.cliente.infrastructure.entity.Cliente;
 import com.tano.sales.cliente.infrastructure.exceptions.ClienteNotFoundException;
 import com.tano.sales.cliente.infrastructure.mappers.ClienteMapper;
-import com.tano.sales.cliente.infrastructure.projection.ClienteProjection;
+import com.tano.sales.cliente.projection.ClienteProjection;
 import com.tano.sales.cliente.infrastructure.repository.ClienteRepository;
 import jakarta.transaction.Transactional;
 import java.util.List;
