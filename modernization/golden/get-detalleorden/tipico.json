@@ -1,0 +1,21 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : [ {
+    "detalleId" : 1,
+    "cantidad" : 3,
+    "precioUnitario" : 25.50,
+    "subtotal" : null,
+    "usuarioCreacion" : "admin",
+    "ordenId" : 2,
+    "productoId" : 2
+  }, {
+    "detalleId" : 2,
+    "cantidad" : 1,
+    "precioUnitario" : 0.01,
+    "subtotal" : null,
+    "usuarioCreacion" : "admin",
+    "ordenId" : 2,
+    "productoId" : 2
+  } ]
+}

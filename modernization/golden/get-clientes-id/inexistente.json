@@ -1,0 +1,8 @@
+{
+  "status" : 404,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "status" : 404,
+    "message" : "Cliente not found with id: 999"
+  }
+}

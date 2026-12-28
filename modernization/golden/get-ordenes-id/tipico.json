@@ -1,0 +1,14 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "clienteId" : 2,
+    "usuarioCreacion" : "admin",
+    "fechaOrden" : "2026-12-28",
+    "estado" : "Enviado",
+    "totalOrden" : 250.50,
+    "metodoPago" : "Tarjeta",
+    "ordenId" : 1,
+    "notas" : "Entrega urgente"
+  }
+}

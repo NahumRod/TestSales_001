@@ -1,0 +1,26 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "clienteId" : 1,
+    "nombre" : "Ana",
+    "apellido" : "Pérez",
+    "genero" : "F",
+    "fechaNacimiento" : "1990-05-20",
+    "email" : "ana@example.com",
+    "telefono" : "555-0101",
+    "direccion" : "Calle Falsa 123",
+    "ciudad" : "Córdoba",
+    "codigoPostal" : "5000",
+    "pais" : "Argentina",
+    "estadoCivil" : "Casado",
+    "ingresosAnuales" : 12345.67,
+    "fechaRegistro" : null,
+    "activo" : "S",
+    "tipoCliente" : "Minorista",
+    "comentarios" : "Cliente habitual",
+    "puntosFidelidad" : 100,
+    "nivelRiesgo" : "Bajo",
+    "usuarioCreacion" : "admin"
+  }
+}

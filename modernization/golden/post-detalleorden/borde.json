@@ -1,0 +1,13 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "detalleId" : 2,
+    "ordenId" : 2,
+    "productoId" : 2,
+    "cantidad" : 1,
+    "precioUnitario" : 0.01,
+    "subtotal" : null,
+    "usuarioCreacion" : "admin"
+  }
+}

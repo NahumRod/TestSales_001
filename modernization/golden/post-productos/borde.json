@@ -1,0 +1,15 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "productoId" : 2,
+    "nombre" : "Mouse óptico",
+    "descripcion" : "",
+    "precioUnitario" : 0.01,
+    "categoria" : "Periféricos",
+    "stock" : 0,
+    "estado" : "I",
+    "fechaAlta" : null,
+    "usuarioCreacion" : "admin"
+  }
+}
