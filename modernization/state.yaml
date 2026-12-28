@@ -58,3 +58,10 @@ pasos_completados:
   - pruebas
   - golden-master
   - archunit
+- id: modularizar
+  fecha: 2026-12-28T22:28:52Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
+  - archunit
