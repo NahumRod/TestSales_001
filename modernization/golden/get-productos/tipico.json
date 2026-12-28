@@ -1,0 +1,25 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : [ {
+    "precioUnitario" : 54.99,
+    "nombre" : "Teclado mecánico",
+    "usuarioCreacion" : "admin",
+    "estado" : "A",
+    "productoId" : 1,
+    "descripcion" : "Teclado mecánico RGB",
+    "categoria" : "Periféricos",
+    "stock" : 9,
+    "fechaAlta" : null
+  }, {
+    "precioUnitario" : 0.01,
+    "nombre" : "Mouse óptico",
+    "usuarioCreacion" : "admin",
+    "estado" : "I",
+    "productoId" : 2,
+    "descripcion" : "",
+    "categoria" : "Periféricos",
+    "stock" : 0,
+    "fechaAlta" : null
+  } ]
+}

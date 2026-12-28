@@ -1,0 +1,15 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "productoId" : 1,
+    "nombre" : "Teclado mecánico",
+    "descripcion" : "Teclado mecánico RGB",
+    "precioUnitario" : 49.99,
+    "categoria" : "Periféricos",
+    "stock" : 10,
+    "estado" : "A",
+    "fechaAlta" : null,
+    "usuarioCreacion" : "admin"
+  }
+}

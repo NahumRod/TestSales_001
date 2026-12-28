@@ -1,0 +1,303 @@
+arranque:
+  comando: ./mvnw -q spring-boot:run
+  url: http://localhost:18080
+  salud: /
+  espera_seg: 180
+prefijo: "/v1"
+ignorar_campos:
+- timestamp
+- fechaGeneracion
+- fechaAlta
+- fechaRegistro
+- trace
+reemplazos: []
+diferencias_aceptadas:
+- flujo: post
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: put-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: get-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: get
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+- flujo: delete-id
+  nombre: tipico
+  adr: "004-publicar-v1"
+  campos:
+  - cuerpo.path
+  - cuerpo.message
+casos:
+- flujo: post
+  nombre: tipico
+  metodo: POST
+  ruta: /
+  cuerpo:
+    prueba: "raiz"
+- flujo: put-id
+  nombre: tipico
+  metodo: PUT
+  ruta: /1
+  cuerpo: {}
+- flujo: get-id
+  nombre: tipico
+  metodo: GET
+  ruta: /1
+- flujo: get
+  nombre: tipico
+  metodo: GET
+  ruta: /
+- flujo: delete-id
+  nombre: tipico
+  metodo: DELETE
+  ruta: /1
+- flujo: post-clientes
+  nombre: tipico
+  metodo: POST
+  ruta: /clientes
+  cuerpo:
+    nombre: "Ana"
+    apellido: "Pérez"
+    genero: "F"
+    fechaNacimiento: "1990-05-20"
+    email: "ana@example.com"
+    telefono: "555-0101"
+    direccion: "Calle Falsa 123"
+    ciudad: "Córdoba"
+    codigoPostal: "5000"
+    pais: "Argentina"
+    estadoCivil: "Casado"
+    ingresosAnuales: "12345.67"
+    activo: "S"
+    tipoCliente: "Minorista"
+    comentarios: "Cliente habitual"
+    puntosFidelidad: 100
+    nivelRiesgo: "Bajo"
+    usuarioCreacion: "admin"
+- flujo: post-clientes
+  nombre: borde
+  metodo: POST
+  ruta: /clientes
+  cuerpo:
+    nombre: "Juan"
+    apellido: "García"
+    genero: "M"
+    fechaNacimiento: "2000-01-01"
+    email: "juan@example.com"
+    telefono: ""
+    direccion: ""
+    ciudad: ""
+    codigoPostal: ""
+    pais: "Argentina"
+    estadoCivil: "Soltero"
+    ingresosAnuales: "0.01"
+    activo: "N"
+    tipoCliente: "Minorista"
+    comentarios: "José — «niño» 100% & <b>"
+    puntosFidelidad: 0
+    nivelRiesgo: "Bajo"
+    usuarioCreacion: "admin"
+- flujo: put-clientes-id
+  nombre: tipico
+  metodo: PUT
+  ruta: /clientes/1
+  cuerpo:
+    nombre: "Ana María"
+    apellido: "Pérez"
+    genero: "F"
+    fechaNacimiento: "1990-05-20"
+    email: "ana@example.com"
+    telefono: "555-0101"
+    direccion: "Calle Falsa 123"
+    ciudad: "Córdoba"
+    codigoPostal: "5000"
+    pais: "Argentina"
+    estadoCivil: "Casado"
+    ingresosAnuales: "12345.67"
+    activo: "S"
+    tipoCliente: "Minorista"
+    comentarios: "Cliente habitual"
+    puntosFidelidad: 100
+    nivelRiesgo: "Bajo"
+    usuarioCreacion: "admin"
+- flujo: get-clientes-id
+  nombre: tipico
+  metodo: GET
+  ruta: /clientes/1
+- flujo: get-clientes
+  nombre: tipico
+  metodo: GET
+  ruta: /clientes
+- flujo: delete-clientes-id
+  nombre: tipico
+  metodo: DELETE
+  ruta: /clientes/1
+- flujo: get-clientes-id
+  nombre: inexistente
+  metodo: GET
+  ruta: /clientes/999
+- flujo: post-ordenes
+  nombre: tipico
+  metodo: POST
+  ruta: /ordenes
+  cuerpo:
+    clienteId: 2
+    fechaOrden: "2026-12-28"
+    estado: "Pendiente"
+    totalOrden: "199.99"
+    metodoPago: "Tarjeta"
+    notas: "Entrega urgente"
+    usuarioCreacion: "admin"
+- flujo: post-ordenes
+  nombre: borde
+  metodo: POST
+  ruta: /ordenes
+  cuerpo:
+    clienteId: 2
+    fechaOrden: "2026-01-01"
+    estado: "En Proceso"
+    totalOrden: "0.00"
+    metodoPago: "Efectivo"
+    notas: ""
+    usuarioCreacion: "admin"
+- flujo: put-ordenes-id
+  nombre: tipico
+  metodo: PUT
+  ruta: /ordenes/1
+  cuerpo:
+    clienteId: 2
+    fechaOrden: "2026-12-28"
+    estado: "Enviado"
+    totalOrden: "250.50"
+    metodoPago: "Tarjeta"
+    notas: "Entrega urgente"
+    usuarioCreacion: "admin"
+- flujo: get-ordenes-id
+  nombre: tipico
+  metodo: GET
+  ruta: /ordenes/1
+- flujo: get-ordenes
+  nombre: tipico
+  metodo: GET
+  ruta: /ordenes
+- flujo: delete-ordenes-id
+  nombre: tipico
+  metodo: DELETE
+  ruta: /ordenes/1
+- flujo: get-ordenes-id
+  nombre: inexistente
+  metodo: GET
+  ruta: /ordenes/999
+- flujo: post-productos
+  nombre: tipico
+  metodo: POST
+  ruta: /productos
+  cuerpo:
+    nombre: "Teclado mecánico"
+    descripcion: "Teclado mecánico RGB"
+    precioUnitario: "49.99"
+    categoria: "Periféricos"
+    stock: 10
+    estado: "A"
+    usuarioCreacion: "admin"
+- flujo: post-productos
+  nombre: borde
+  metodo: POST
+  ruta: /productos
+  cuerpo:
+    nombre: "Mouse óptico"
+    descripcion: ""
+    precioUnitario: "0.01"
+    categoria: "Periféricos"
+    stock: 0
+    estado: "I"
+    usuarioCreacion: "admin"
+- flujo: put-productos-id
+  nombre: tipico
+  metodo: PUT
+  ruta: /productos/1
+  cuerpo:
+    nombre: "Teclado mecánico"
+    descripcion: "Teclado mecánico RGB"
+    precioUnitario: "54.99"
+    categoria: "Periféricos"
+    stock: 9
+    estado: "A"
+    usuarioCreacion: "admin"
+- flujo: get-productos-id
+  nombre: tipico
+  metodo: GET
+  ruta: /productos/1
+- flujo: get-productos
+  nombre: tipico
+  metodo: GET
+  ruta: /productos
+- flujo: delete-productos-id
+  nombre: tipico
+  metodo: DELETE
+  ruta: /productos/1
+- flujo: get-productos-id
+  nombre: inexistente
+  metodo: GET
+  ruta: /productos/999
+- flujo: post-detalleorden
+  nombre: tipico
+  metodo: POST
+  ruta: /detalleorden
+  cuerpo:
+    ordenId: 2
+    productoId: 2
+    cantidad: 2
+    precioUnitario: "25.50"
+    usuarioCreacion: "admin"
+- flujo: post-detalleorden
+  nombre: borde
+  metodo: POST
+  ruta: /detalleorden
+  cuerpo:
+    ordenId: 2
+    productoId: 2
+    cantidad: 1
+    precioUnitario: "0.01"
+    usuarioCreacion: "admin"
+- flujo: put-detalleorden-id
+  nombre: tipico
+  metodo: PUT
+  ruta: /detalleorden/1
+  cuerpo:
+    ordenId: 2
+    productoId: 2
+    cantidad: 3
+    precioUnitario: "25.50"
+    usuarioCreacion: "admin"
+- flujo: get-detalleorden-id
+  nombre: tipico
+  metodo: GET
+  ruta: /detalleorden/1
+- flujo: get-detalleorden
+  nombre: tipico
+  metodo: GET
+  ruta: /detalleorden
+- flujo: delete-detalleorden-id
+  nombre: tipico
+  metodo: DELETE
+  ruta: /detalleorden/1
+- flujo: get-detalleorden-id
+  nombre: inexistente
+  metodo: GET
+  ruta: /detalleorden/999

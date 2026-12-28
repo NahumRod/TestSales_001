@@ -1,0 +1,149 @@
+objetivo:
+  java: 25
+  spring_boot: "4.2"
+desde:
+  build: maven
+  java: 17
+  framework: spring-boot
+  spring_boot: 3.4.4
+  arquetipo: A
+pasos:
+- id: reparar-build
+  fase: 4
+  tipo: asistido
+  titulo: Hacer que el build original compile y pase en un contenedor
+  guia: process/guias/reparar-build.md
+  verifica:
+  - build
+  - pruebas
+- id: boot-2.7-a-3.5
+  fase: 4
+  tipo: automatico
+  titulo: "Spring Boot 2.7 a 3.5, javax a jakarta"
+  recetas:
+  - org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+  - sin-cves-nuevas
+- id: java-a-objetivo
+  fase: 4
+  tipo: automatico
+  titulo: Java 17 a la LTS pedida
+  recetas:
+  - org.openrewrite.java.migrate.UpgradeToJava25
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+- id: boot-3.5-a-4
+  fase: 4
+  tipo: automatico
+  titulo: Spring Boot 3.5 a la línea 4 pedida
+  recetas:
+  - org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+  - org.openrewrite.maven.UpgradeParentVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-starter-parent
+      newVersion: 4.2.x
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework.boot
+      artifactId: '*'
+      newVersion: 4.2.x
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+  - sin-cves-nuevas
+- id: alinear-build
+  fase: 4
+  tipo: mixto
+  titulo: "Alinear build y código con el estándar (observabilidad, SBOM, formato,\
+    \ cobertura, inyección)"
+  guia: process/guias/alinear-build.md
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+- id: publicar-v1
+  fase: 5
+  tipo: mixto
+  titulo: Publicar el contrato actual como /v1 (springdoc)
+  guia: process/guias/publicar-v1.md
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+- id: extraer-capa-datos
+  fase: 5
+  tipo: asistido
+  titulo: Extraer consultas y SPs a la capa de datos (repo nuevo o PR al existente)
+  guia: process/guias/capa-datos.md
+  verifica:
+  - build
+  - pruebas
+  - pruebas-capa-datos
+- id: api-a-sdk-datos
+  fase: 5
+  tipo: asistido
+  titulo: Persistencia de la api al SDK de la capa de datos
+  guia: process/guias/api-a-sdk-datos.md
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+  - archunit
+- id: modularizar
+  fase: 5
+  tipo: asistido
+  titulo: Modularizar la capa de negocio (hexagonal por dominio)
+  guia: process/guias/modularizar.md
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+  - archunit
+- id: agregar-v2
+  fase: 5
+  tipo: asistido
+  titulo: Agregar /v2 con sobre data/meta y errores RFC 9457
+  guia: process/guias/agregar-v2.md
+  verifica:
+  - build
+  - pruebas
+  - golden-master
+estado_final:
+  build: maven
+  wrapper: true
+  modulos: []
+  publica: com.tano:sales
+  java: 25
+  framework: spring-boot
+  spring_boot: "4.2"
+  spring: null
+  namespace: jakarta
+  empaquetado: jar
+  servidor: []
+  junit: "5"
+  testng: false
+  log4j1: false
+  jackson: null
+  persistencia:
+  - jpa
+  tiene_persistencia: true
+  batch: []
+  jobs: false
+  expone_rest: true
+  arquetipo: A
+  compila: true
+  riesgos: []
+  desconocidos: []
+  sdks_pedidos: false
+  sp_sugeridos: false
+  build_estandar: true
+  v1: true
+  capa_datos: true
+  api_sin_bd: true
+  modular: true
+  v2: true

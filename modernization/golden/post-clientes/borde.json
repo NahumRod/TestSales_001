@@ -1,0 +1,26 @@
+{
+  "status" : 200,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "clienteId" : 2,
+    "nombre" : "Juan",
+    "apellido" : "García",
+    "genero" : "M",
+    "fechaNacimiento" : "2000-01-01",
+    "email" : "juan@example.com",
+    "telefono" : "",
+    "direccion" : "",
+    "ciudad" : "",
+    "codigoPostal" : "",
+    "pais" : "Argentina",
+    "estadoCivil" : "Soltero",
+    "ingresosAnuales" : 0.01,
+    "fechaRegistro" : null,
+    "activo" : "N",
+    "tipoCliente" : "Minorista",
+    "comentarios" : "José — «niño» 100% & <b>",
+    "puntosFidelidad" : 0,
+    "nivelRiesgo" : "Bajo",
+    "usuarioCreacion" : "admin"
+  }
+}

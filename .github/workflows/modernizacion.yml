@@ -1,0 +1,22 @@
+# .github/workflows/modernizacion.yml del repo entregado (fase 6 la copia).
+# Sin IA: en cada PR y en cada merge a la rama principal verifica el estándar y regenera la base de conocimiento.
+# La revisión semanal del portal abre los PRs de dependencias; aquí no hay bot de dependencias.
+name: modernizacion
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  estandar:
+    runs-on: ubuntu-latest
+    container: registry.empresa/modernization-kit:0.2.0   # imagen de fase de la versión del kit con que se entregó
+    steps:
+      - uses: actions/checkout@v4
+      - run: kit check-standard .
+      - run: kit extract .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conocimiento
+          path: modernization/knowledge/

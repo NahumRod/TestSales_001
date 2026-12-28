@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://www.owasp.org/index.php/OWASP_Dependency_Check_Suppression"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://www.owasp.org/index.php/OWASP_Dependency_Check_Suppression https://dependency-check.github.io/DependencyCheck/suppression.xsd">
+  <!--
+    CVE-2026-144292 (DOMPurify 3.4.17, via swagger-ui 5.36.0, traido por
+    springdoc 2.10.3): el arreglo esta en DOMPurify 3.5.0, pero a la fecha
+    (2026-12-28) ninguna release de swagger-ui lo incorpora (5.36.0 es la
+    ultima). La UI de Swagger es documentacion de desarrollo, no un
+    endpoint de negocio; se suprime solo esta CVE y se re-evalua al subir
+    springdoc/swagger-ui. No se suprimen las demas CVE de la dependencia.
+  -->
+  <suppress>
+    <notes>swagger-ui 5.36.0 bundles DOMPurify 3.4.17; fix is in DOMPurify 3.5.0 with no swagger-ui release yet (2026-12-28). Revisit on springdoc/swagger-ui upgrade.</notes>
+    <cve>CVE-2026-144292</cve>
+  </suppress>
+</suppressions>

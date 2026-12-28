@@ -1,0 +1,10 @@
+{
+  "status" : 404,
+  "content_type" : "application/json",
+  "cuerpo" : {
+    "status" : 404,
+    "error" : "Producto Not Found",
+    "message" : "Producto not found with id: 999",
+    "timestamp" : "2026-12-28T20:40:58.745536219"
+  }
+}
