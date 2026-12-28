@@ -1,5 +1,7 @@
 package com.tano.sales.detalleorden.infrastructure.entity;
 
+import com.tano.sales.orden.infrastructure.entity.Orden;
+import com.tano.sales.producto.infrastructure.entity.Producto;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -10,104 +12,102 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import com.tano.sales.orden.infrastructure.entity.Orden;
-import com.tano.sales.producto.infrastructure.entity.Producto;
 
 /**
- * Entity representing the detalle_orden table.
- * Stores details of each order including product, quantity, and pricing.
+ * Entity representing the detalle_orden table. Stores details of each order including product,
+ * quantity, and pricing.
  */
 @Entity
 @Table(name = "detalle_orden")
 public class DetalleOrden {
 
-    /** Primary key: detalle_id */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "detalle_id", nullable = false, updatable = false)
-    private Long detalleId;
+  /** Primary key: detalle_id */
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "detalle_id", nullable = false, updatable = false)
+  private Long detalleId;
 
-    /** Foreign key to ordenes table */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "orden_id", nullable = false)
-    private Orden orden;
+  /** Foreign key to ordenes table */
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "orden_id", nullable = false)
+  private Orden orden;
 
-    /** Foreign key to productos table */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "producto_id", nullable = false)
-    private Producto producto;
+  /** Foreign key to productos table */
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "producto_id", nullable = false)
+  private Producto producto;
 
-    /** Quantity of product ordered, must be greater than 0 */
-    @Column(name = "cantidad", nullable = false, precision = 5)
-    private Integer cantidad;
+  /** Quantity of product ordered, must be greater than 0 */
+  @Column(name = "cantidad", nullable = false, precision = 5)
+  private Integer cantidad;
 
-    /** Unit price of the product, must be >= 0 */
-    @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioUnitario;
+  /** Unit price of the product, must be >= 0 */
+  @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
+  private BigDecimal precioUnitario;
 
-    /** Subtotal calculated as cantidad * precio_unitario, virtual column */
-    @Column(name = "subtotal", precision = 12, scale = 2, insertable = false, updatable = false)
-    private BigDecimal subtotal;
+  /** Subtotal calculated as cantidad * precio_unitario, virtual column */
+  @Column(name = "subtotal", precision = 12, scale = 2, insertable = false, updatable = false)
+  private BigDecimal subtotal;
 
-    /** User who created the record */
-    @Column(name = "usuario_creacion", nullable = false, length = 50)
-    private String usuarioCreacion;
+  /** User who created the record */
+  @Column(name = "usuario_creacion", nullable = false, length = 50)
+  private String usuarioCreacion;
 
-    // Getters and setters
+  // Getters and setters
 
-    public Long getDetalleId() {
-        return detalleId;
-    }
+  public Long getDetalleId() {
+    return detalleId;
+  }
 
-    public void setDetalleId(Long detalleId) {
-        this.detalleId = detalleId;
-    }
+  public void setDetalleId(Long detalleId) {
+    this.detalleId = detalleId;
+  }
 
-    public Orden getOrden() {
-        return orden;
-    }
+  public Orden getOrden() {
+    return orden;
+  }
 
-    public void setOrden(Orden orden) {
-        this.orden = orden;
-    }
+  public void setOrden(Orden orden) {
+    this.orden = orden;
+  }
 
-    public Producto getProducto() {
-        return producto;
-    }
+  public Producto getProducto() {
+    return producto;
+  }
 
-    public void setProducto(Producto producto) {
-        this.producto = producto;
-    }
+  public void setProducto(Producto producto) {
+    this.producto = producto;
+  }
 
-    public Integer getCantidad() {
-        return cantidad;
-    }
+  public Integer getCantidad() {
+    return cantidad;
+  }
 
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
-    }
+  public void setCantidad(Integer cantidad) {
+    this.cantidad = cantidad;
+  }
 
-    public BigDecimal getPrecioUnitario() {
-        return precioUnitario;
-    }
+  public BigDecimal getPrecioUnitario() {
+    return precioUnitario;
+  }
 
-    public void setPrecioUnitario(BigDecimal precioUnitario) {
-        this.precioUnitario = precioUnitario;
-    }
+  public void setPrecioUnitario(BigDecimal precioUnitario) {
+    this.precioUnitario = precioUnitario;
+  }
 
-    public BigDecimal getSubtotal() {
-        return subtotal;
-    }
+  public BigDecimal getSubtotal() {
+    return subtotal;
+  }
 
-    public void setSubtotal(BigDecimal subtotal) {
-        this.subtotal = subtotal;
-    }
+  public void setSubtotal(BigDecimal subtotal) {
+    this.subtotal = subtotal;
+  }
 
-    public String getUsuarioCreacion() {
-        return usuarioCreacion;
-    }
+  public String getUsuarioCreacion() {
+    return usuarioCreacion;
+  }
 
-    public void setUsuarioCreacion(String usuarioCreacion) {
-        this.usuarioCreacion = usuarioCreacion;
-    }
+  public void setUsuarioCreacion(String usuarioCreacion) {
+    this.usuarioCreacion = usuarioCreacion;
+  }
 }

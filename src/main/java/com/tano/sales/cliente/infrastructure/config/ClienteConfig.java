@@ -8,15 +8,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Configuration class for Cliente related beans.
- * Wires the ClienteSpiAdapter as the implementation of ClienteSpiPort,
- * injecting the required ClienteMapper and ClienteRepository dependencies.
+ * Configuration class for Cliente related beans. Wires the ClienteSpiAdapter as the implementation
+ * of ClienteSpiPort, injecting the required ClienteMapper and ClienteRepository dependencies.
  */
 @Configuration
 public class ClienteConfig {
 
-    @Bean
-    public ClienteSpiPort clienteSpiPort(ClienteRepository clienteRepository, ClienteMapper clienteMapper) {
-        return new ClienteSpiAdapter(clienteRepository, clienteMapper);
-    }
+  @Bean
+  public ClienteSpiPort clienteSpiPort(
+      ClienteRepository clienteRepository, ClienteMapper clienteMapper) {
+    return new ClienteSpiAdapter(clienteRepository, clienteMapper);
+  }
 }
