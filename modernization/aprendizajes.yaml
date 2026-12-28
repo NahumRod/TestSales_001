@@ -1,0 +1,10 @@
+- paso: extraer-capa-datos
+  firma: "Relación a un elemento inexistente: <proyecto>:<proyecto>.<proyecto>.cliente.infrastructure.entity.Cliente#setClienteId(Long)\
+    \ (y <n> setters de PK equivalentes)"
+  problema: "kit extract no genera los setters de identificador de las entidades JPA,\
+    \ por lo que las relaciones invoca de los adaptadores SpiAdapter#update quedaban\
+    \ huérfanas y check-phase no pasaba"
+  correccion: "Añadir manualmente los 4 métodos setter de PK con ubicación, firma\
+    \ y visibilidad reales y documentar la edición en modernization/notas/extraer-capa-datos.md;\
+    \ no re-correr kit extract tras el parche"
+  fecha: 2026-12-28T20:04:49Z
