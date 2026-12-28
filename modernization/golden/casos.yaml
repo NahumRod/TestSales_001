@@ -9,6 +9,7 @@ ignorar_campos:
 - fechaGeneracion
 - fechaAlta
 - fechaRegistro
+- trace
 reemplazos: []
 diferencias_aceptadas: []
 casos:

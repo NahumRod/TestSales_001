@@ -13,3 +13,10 @@ pasos_completados:
   verificaciones:
   - build
   - pruebas
+- id: boot-2.7-a-3.5
+  fecha: 2026-12-28T21:25:10Z
+  verificaciones:
+  - build
+  - pruebas
+  - golden-master
+  - sin-cves-nuevas

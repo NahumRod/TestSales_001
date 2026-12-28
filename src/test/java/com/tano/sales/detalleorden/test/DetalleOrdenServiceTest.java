@@ -115,7 +115,6 @@ class DetalleOrdenServiceTest {
     @DisplayName("Delete DetalleOrden by ID")
     void testDeleteById() {
         Long id = 1L;
-        doNothing().when(detalleOrdenSpiPort).deleteById(id);
 
         detalleOrdenService.deleteById(id);
 

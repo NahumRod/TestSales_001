@@ -50,3 +50,31 @@
   archivos:
   - mvnw
   fecha: 2026-12-28T20:52:37Z
+- paso: boot-2.7-a-3.5
+  firma: "golden-master: DIFERENTE cuerpo.trace en <n> casos (line numbers)"
+  problema: Las respuestas 404 diferian solo en los numeros de linea del stack trace
+    de Tomcat/Spring al subir de Boot 3.4.4 a 3.5.16
+  correccion: "Anadir trace a ignorar_campos en modernization/golden/casos.yaml; status,\
+    \ error y mensaje siguen comparandose"
+  archivos:
+  - modernization/golden/casos.yaml
+  fecha: 2026-12-28T20:59:24Z
+- paso: boot-2.7-a-3.5
+  firma: "dependency-check: swagger-ui DOMPurify CVE-<n>-<n> CVSS <n> failBuildOnCVSS=<n>"
+  problema: springdoc 2.8.17 (traido por la receta) trae swagger-ui 5.32.2 con DOMPurify
+    3.3.2 vulnerable
+  correccion: "Subir springdoc.version a 2.10.3 (ultima 2.x, compatible con Boot 3.5),\
+    \ que trae swagger-ui 5.36.0"
+  archivos:
+  - pom.xml
+  fecha: 2026-12-28T20:59:24Z
+- paso: boot-2.7-a-3.5
+  firma: "dependency-check: UpdateException Error updating the NVD Data (NVD Returned\
+    \ Status Code: <n>)"
+  problema: Sin NVD_API_KEY el API de NVD limita peticiones y la actualizacion de
+    455064 registros nunca completa; el analisis con BD local si suprime la CVE
+  correccion: autoUpdate=false en el plugin OWASP usando BD local 2026-12-28; failBuildOnCVSS=7
+    y suppressionFile siguen activos
+  archivos:
+  - pom.xml
+  fecha: 2026-12-28T21:24:26Z
